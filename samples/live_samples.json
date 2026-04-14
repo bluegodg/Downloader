@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bilibili-video-16th-anniversary",
+    "platform": "bilibili",
+    "content_type": "video",
+    "url": "https://www.bilibili.com/video/BV1HVNjzjEbs",
+    "verified_at": "2026-03-20",
+    "note": "来自 Bilibili 首页的公开视频，2026-03-20 用 parse_service 实测解析通过。"
+  },
+  {
+    "id": "bilibili-article-priconne-guide",
+    "platform": "bilibili",
+    "content_type": "image_post",
+    "url": "https://www.bilibili.com/read/cv19044402",
+    "verified_at": "2026-03-20",
+    "note": "使用当前仍可解析的 Bilibili 专栏公开图文样例替换失效样例，2026-03-20 用 parse_service 实测解析通过。"
+  },
+  {
+    "id": "douyin-video-mediacrawler-story",
+    "platform": "douyin",
+    "content_type": "video",
+    "url": "https://www.iesdouyin.com/share/video/7525082444551310602",
+    "verified_at": "2026-03-20",
+    "note": "使用抖音移动分享页 URL 规避桌面页挑战，2026-03-20 在补齐 _ROUTER_DATA / WAF challenge 兼容后用 parse_service 实测解析通过。"
+  },
+  {
+    "id": "douyin-image-photo-sharing",
+    "platform": "douyin",
+    "content_type": "image_post",
+    "url": "https://www.iesdouyin.com/share/note/7144312918660746508",
+    "verified_at": "2026-03-20",
+    "note": "使用抖音移动分享页 URL 规避桌面页挑战，2026-03-20 在补齐 _ROUTER_DATA / WAF challenge 兼容后用 parse_service 实测解析通过；该作品含图集与配套视频字段，当前实现已按图文资源优先识别为 image_post。"
+  },
+  {
+    "id": "xiaohongshu-video-nose-cleanup",
+    "platform": "xiaohongshu",
+    "content_type": "video",
+    "url": "https://www.xiaohongshu.com/explore/6413e212000000000800d70d",
+    "verified_at": "2026-03-20",
+    "note": "来自小红书首页公开 explore 流，2026-03-20 在修复 __INITIAL_STATE__ 中 undefined 字段兼容后用 parse_service 实测解析通过。"
+  },
+  {
+    "id": "xiaohongshu-image-campfire-live-photo",
+    "platform": "xiaohongshu",
+    "content_type": "image_post",
+    "url": "https://www.xiaohongshu.com/explore/63cd326a000000001e03fbbc",
+    "verified_at": "2026-03-20",
+    "note": "来自小红书首页公开 explore 流，2026-03-20 在修复 __INITIAL_STATE__ 中 undefined 字段兼容后用 parse_service 实测解析通过。"
+  }
+]

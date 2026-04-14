@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ app_name }} · 诊断</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero card">
+        <div class="hero-actions">
+          <div>
+            <h1>诊断面板</h1>
+            <p>集中查看输出目录、临时目录和最近日志，便于定位解析 / 下载问题。</p>
+          </div>
+          <div class="hero-links">
+            <a class="secondary-link-btn" href="/">返回首页</a>
+            <a class="secondary-link-btn" href="/history">下载历史</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>运行概览</h2>
+        <ul class="meta-list diagnostics-meta-list">
+          <li>生成时间：{{ generated_at_text }}</li>
+          <li>支持平台：{{ supported_platforms }}</li>
+          <li>临时目录保留策略：{{ temp_retention_text }}</li>
+        </ul>
+      </section>
+
+      {% for section in sections %}
+        <section class="card">
+          <h2>{{ section['title'] }}</h2>
+          <div class="muted diagnostics-path">{{ section['path'] }}</div>
+          <ul class="meta-list diagnostics-meta-list">
+            {% for item in section['meta'] %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+
+          {% if section['items'] %}
+            {% if section.get('is_log') %}
+              <pre class="diagnostics-log">{% for line in section['items'] %}{{ line }}
+{% endfor %}</pre>
+            {% else %}
+              <ul class="history-list diagnostics-list">
+                {% for item in section['items'] %}
+                  <li class="history-item diagnostics-item">{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          {% else %}
+            <div class="result empty">{{ section['empty_text'] }}</div>
+          {% endif %}
+        </section>
+      {% endfor %}
+
+      <section class="card">
+        <h2>最近输出文件</h2>
+        {% if recent_outputs %}
+          <ul class="history-list">
+            {% for file in recent_outputs %}
+              <li class="history-item">
+                <div>
+                  <strong>{{ file.filename }}</strong>
+                  <div class="muted history-meta">{{ file.modified_at_text }} · {{ file.size_text }}</div>
+                </div>
+                <a class="secondary-link-btn" href="{{ file.download_url }}">下载</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="result empty">当前还没有输出文件。</div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

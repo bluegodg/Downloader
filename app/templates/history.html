@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Downloader · 下载历史</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero card">
+        <div class="hero-actions">
+          <div>
+            <h1>下载历史</h1>
+            <p>查看本地输出目录里最近生成的文件，直接回看或重新下载。</p>
+          </div>
+          <div class="hero-links">
+            <a class="secondary-link-btn" href="/">返回首页</a>
+            <a class="secondary-link-btn" href="/diagnostics">诊断面板</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        {% if files %}
+          <ul class="history-list">
+            {% for file in files %}
+              <li class="history-item">
+                <div>
+                  <strong>{{ file.filename }}</strong>
+                  <div class="muted history-meta">{{ file.modified_at_text }} · {{ file.size_text }}</div>
+                </div>
+                <a class="secondary-link-btn" href="{{ file.download_url }}">下载</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="result empty">暂无下载历史</div>
+        {% endif %}
+      </section>
+
+      <section class="card notice-card">
+        <h2>说明</h2>
+        <ul class="notice-list">
+          <li>历史记录只展示本地输出目录中的文件，不代表远端平台长期可访问。</li>
+          <li>如需重新分辨率、封面或文案参数，请返回首页重新解析并重新下载。</li>
+          <li>请继续遵守平台规则、版权要求与当地法律法规。</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
